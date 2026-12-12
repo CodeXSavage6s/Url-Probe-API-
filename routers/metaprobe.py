@@ -1,5 +1,4 @@
 from metaprobe import MetadataExtractor
-import asyncio
 
 async def MetaProbe(url):
     extractor = MetadataExtractor()

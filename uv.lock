@@ -152,6 +152,18 @@ wheels = [
 ]
 
 [[package]]
+name = "fetchfence"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a8/f8/dc1181046b6e37888e8bdc5a034648ad66cf25009716f0b73a020eafa381/fetchfence-0.1.1.tar.gz", hash = "sha256:84421abff66364e7ae456d31e14f0d7921878a90a6b4e2499b58ff4de7125345", size = 4642, upload-time = "2026-12-11T22:56:41.602Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/01/fd/e8fb82913f223488f14a5414e25f62bf7789763a206bd0d4cd0ae01c7163/fetchfence-0.1.1-py3-none-any.whl", hash = "sha256:f58ed03541b13392b38376a758f670b03b0162f73cb8a87717e550298dbc930b", size = 5705, upload-time = "2026-12-11T22:56:38.897Z" },
+]
+
+[[package]]
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -599,6 +611,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "fastapi", version = "0.162.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "fastapi", version = "0.165.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "fetchfence" },
     { name = "metaprobe" },
     { name = "uvicorn" },
 ]
@@ -612,6 +625,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi" },
+    { name = "fetchfence", specifier = ">=0.1.1" },
     { name = "metaprobe" },
     { name = "uvicorn" },
 ]

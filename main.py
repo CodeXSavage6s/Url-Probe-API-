@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from routers import MetaProbe, inspect, redirect, resolver, ip_inspect, evaluate
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -24,17 +24,24 @@ async def meta(url: str):
     return result
 
 @app.get("/fetchfence/inspect")
-def inpec(hostname: str, port: init | None = 443):
+def inpec(
+  hostname: str = Query(..., min_length=1, max_length=253),
+  port: int = Query(443, ge=1, le=65535),
+):
   result = inspect(hostname, port)
   return result 
 
 @app.get("/fetchfence/redirect")
-def redir(url: str, max_hop: init | None = 5, timeout: init | None = 5):
+def redir(
+  url: str = Query(..., min_length=1, max_length=2048),
+  max_hop: int = Query(5, ge=1, le=10),
+  timeout: int = Query(5, ge=1, le=15),
+):
   result = redirect(url, max_hop, timeout)
   return result 
 
 @app.get("/fetchfence/resolver/{hostname}")
-def res(hostname: str, port: init | None = 443):
+def res(hostname: str, port: int = Query(443, ge=1, le=65535)):
   result = resolver(hostname, port)
   return result 
 
